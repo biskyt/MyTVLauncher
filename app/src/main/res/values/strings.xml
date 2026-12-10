@@ -148,6 +148,8 @@
     <string name="notifications_open">Open</string>
     <string name="notifications_dismiss">Dismiss</string>
     <string name="notifications_not_opened">This notification has nothing to open</string>
+    <string name="notifications_settings">Notification settings</string>
+    <string name="notifications_settings_missing">This TV has no notification settings for this app</string>
     <string name="notifications_setting">Show notifications</string>
     <string name="notifications_setting_help">A bell in the top bar with the TV\'s notifications</string>
     <string name="notifications_adb">Allow notification access when the TV asks. If it does not ask, give it from a computer with this command:</string>

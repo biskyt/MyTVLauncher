@@ -204,6 +204,12 @@ See also:
   a changed one (new progress) scrolls its row to the start (`ChangedItemsToStart`, `RowBack.newItem`). The item takes
   the focus only if its row had it (the row scrolls to an item too far along to be in view at the start). The items shown first, from saved data or when a row comes into view, are not new.
   The apps row is left out: a new app goes at its end.
+- **Apps' own Continue watching options** (1.3.0, the owner, 2026-12-10): Menu on a card starts
+  `<package>.action.ITEM_OPTIONS` (`openAppItemOptions` in Launch.kt) with the extra `key` (the row's
+  `internal_provider_id`, `WatchNext.appId`). MyTVPlayer (1.58.0, its PR 228) shows its Home row's own panel in a
+  task of its own, and runs the action itself. MyPlexPlayer ports it later. When no activity resolves, or the row
+  has no id of the app's, the launcher's own menu shows. Robolectric does not fail a start with no activity, so the
+  `resolveActivity` check stays.
 - **Removing an app from Home** (1.1.7): `RemovedFocus` (ui/home/RowScroll.kt) gives the focus to the card that takes
   the removed app's place. Without it, the focus went to Continue watching.
 - **Start-up:** Home draws its first frame from saved data only: Room (`AppContainer.allApps` and `shownApps`, the saved Watch Next

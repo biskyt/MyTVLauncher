@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import android.widget.Toast
+import com.biskyt.mytvlauncher.core.watchnext.WatchNext
 import com.biskyt.mytvlauncher.core.watchnext.WatchNextItem
 import com.biskyt.mytvlauncher.data.LauncherNotificationListener
 import java.net.URISyntaxException
@@ -55,12 +56,56 @@ fun Context.openWatchNext(item: WatchNextItem): Boolean {
     return (intent != null && tryStart(intent)) || openApp(item.packageName)
 }
 
+/**
+ * Opens the app's own options for its Continue watching [item], where the app has them (MyTVPlayer and MyPlexPlayer, the
+ * owner, 2026-12-10): `<package>.action.ITEM_OPTIONS`, with the app's own id for the item (`key`) and the item's
+ * intent (`intent_uri`). The app shows the same menu as on its own Home and runs the choice itself, then returns here.
+ * False when the app has no such screen or the item has no id of the app's: the launcher's own options then show.
+ * The app's screen has a task of its own (`taskAffinity=""`), so that closing it comes back to Home, not to the app's
+ * last screen.
+ */
+fun Context.openAppItemOptions(item: WatchNextItem): Boolean {
+    val id = WatchNext.appId(item.key) ?: return false
+    val intent = Intent("${item.packageName}$ITEM_OPTIONS")
+        .setPackage(item.packageName)
+        .putExtra(EXTRA_KEY, id)
+        .putExtra(EXTRA_INTENT_URI, item.intentUri)
+    // Resolved first: Robolectric records a start with no activity as done, so the fallback test needs the check.
+    return packageManager.resolveActivity(intent, 0) != null && tryStart(intent)
+}
+
+/** The end of the action that opens an app's options for one of its items (see [openAppItemOptions]). */
+const val ITEM_OPTIONS = ".action.ITEM_OPTIONS"
+private const val EXTRA_KEY = "key"
+private const val EXTRA_INTENT_URI = "intent_uri"
+
 private const val GRANT_FLAGS = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION or
     Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION or Intent.FLAG_GRANT_PREFIX_URI_PERMISSION
 
 /** Opens Android's page for [packageName] (App info); false if the TV has no screen for it. */
 fun Context.openAppInfo(packageName: String): Boolean =
     tryStart(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+
+/**
+ * Opens Android's notification settings for [packageName] (the owner, 2026-12-10, as on a phone): the page of its
+ * category [channel] where it has one, else the app's notification page, else App info. False if the TV has none.
+ * Android 7 takes the app with the older extras.
+ */
+fun Context.openNotificationSettings(packageName: String, channel: String?): Boolean {
+    val app = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+        .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+        // Settings closes at once with a wrong uid: without one (the app has gone), App info is tried instead.
+        val uid = runCatching { packageManager.getApplicationInfo(packageName, 0).uid }.getOrNull() ?: return openAppInfo(packageName)
+        app.putExtra("app_package", packageName).putExtra("app_uid", uid)
+    }
+    val category = channel?.let {
+        Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+            .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+            .putExtra(Settings.EXTRA_CHANNEL_ID, it)
+    }
+    return (category != null && tryStart(category)) || tryStart(app) || openAppInfo(packageName)
+}
 
 /** The TV guide that Settings › TV guide chose, or a message when nothing opened (the guide button, the Guide key). */
 fun Context.openGuide() {

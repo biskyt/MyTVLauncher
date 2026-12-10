@@ -83,4 +83,11 @@ class WatchNextTest {
         assertEquals("com.example.videos/#12", WatchNext.key("com.example.videos", " ", 12))
         assertEquals("com.example.videos/#12", WatchNext.key("com.example.videos", null, 12))
     }
+
+    @Test
+    fun `the app's own id comes back from a key, and none from a key with the row id`() {
+        assertEquals("film/7", WatchNext.appId(WatchNext.key("com.example", "film/7", 3)))
+        assertEquals(null, WatchNext.appId(WatchNext.key("com.example", null, 3)))
+        assertEquals(null, WatchNext.appId(WatchNext.key("com.example", " ", 3)))
+    }
 }

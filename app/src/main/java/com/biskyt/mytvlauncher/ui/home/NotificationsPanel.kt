@@ -23,8 +23,11 @@ import androidx.tv.material3.Text
 import com.biskyt.mytvlauncher.R
 import com.biskyt.mytvlauncher.container
 import com.biskyt.mytvlauncher.core.notifications.TvNotification
+import com.biskyt.mytvlauncher.openNotificationSettings
+import com.biskyt.mytvlauncher.openOrSay
 import com.biskyt.mytvlauncher.ui.common.BoardPanel
 import com.biskyt.mytvlauncher.ui.common.BoardPanelTitle
+import com.biskyt.mytvlauncher.ui.common.LauncherIcons
 import com.biskyt.mytvlauncher.ui.common.PillButton
 import com.biskyt.mytvlauncher.ui.common.rememberFirstFocus
 import com.biskyt.mytvlauncher.ui.theme.Palette
@@ -41,6 +44,7 @@ fun NotificationsPanel(onDismiss: () -> Unit) {
     val notices by container.notifications.collectAsState()
     val labels by container.appLabels.collectAsState()
     val notOpened = stringResource(R.string.notifications_not_opened)
+    val settingsMissing = stringResource(R.string.notifications_settings_missing)
     BoardPanel(onDismiss) {
         BoardPanelTitle(stringResource(R.string.notifications_title))
         notices.forEachIndexed { i, notice ->
@@ -54,16 +58,30 @@ fun NotificationsPanel(onDismiss: () -> Unit) {
                         onDismiss()
                         if (!container.notificationSource.open(notice.key)) Toast.makeText(context, notOpened, Toast.LENGTH_SHORT).show()
                     },
-                    onRemove = { container.notificationSource.dismiss(notice.key) }
+                    onRemove = { container.notificationSource.dismiss(notice.key) },
+                    onSettings = {
+                        onDismiss()
+                        context.openOrSay(settingsMissing) { openNotificationSettings(notice.packageName, notice.channel) }
+                    }
                 )
             }
         }
     }
 }
 
-/** One notification: its app, title and text, and under them Open (with [openFocus]) and Dismiss. */
+/**
+ * One notification: its app, title and text, and under them Open (with [openFocus]), Dismiss and a cog for the app's
+ * notification settings (the owner, 2026-12-10).
+ */
 @Composable
-private fun NotificationCard(notice: TvNotification, app: String, openFocus: Modifier, onOpen: () -> Unit, onRemove: () -> Unit) {
+private fun NotificationCard(
+    notice: TvNotification,
+    app: String,
+    openFocus: Modifier,
+    onOpen: () -> Unit,
+    onRemove: () -> Unit,
+    onSettings: () -> Unit
+) {
     Column(
         Modifier.fillMaxWidth().background(Palette.surfaceLow, CardShape).padding(horizontal = 14.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp)
@@ -78,6 +96,16 @@ private fun NotificationCard(notice: TvNotification, app: String, openFocus: Mod
         Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             PillButton(stringResource(R.string.notifications_open), onOpen, openFocus)
             PillButton(stringResource(R.string.notifications_dismiss), onRemove)
+            // As tall as a pill button: 10 dp around a 20 dp icon.
+            RoundIconButton(
+                onSettings,
+                LauncherIcons.Settings,
+                stringResource(R.string.notifications_settings),
+                Palette.surfaceHigh,
+                Palette.text,
+                10.dp,
+                20.dp
+            )
         }
     }
 }

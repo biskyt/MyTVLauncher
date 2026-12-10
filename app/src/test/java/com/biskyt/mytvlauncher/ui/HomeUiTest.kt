@@ -51,6 +51,13 @@ class HomeUiTest {
     }
 
     @Test
+    fun `Launcher settings (the cog) comes after Android settings in the top bar`() {
+        rule.waitAdvancingClock { shown("Browser") }
+        fun left(description: String) = rule.onNodeWithContentDescription(description).fetchSemanticsNode().boundsInRoot.left
+        assertTrue(left("Android settings") < left("Launcher settings"))
+    }
+
+    @Test
     fun `Back on Home stays on Home, and Back from Settings goes back to it`() {
         rule.waitAdvancingClock { shown("Browser") }
         pressBack()

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+- MyTVPlayer and MyPlexPlayer cards open their own app's options menu.
+- Each notification has a button for its app's notification settings.
+- The cog in the top bar now opens Launcher settings.
+
 ## 1.2.0
 - MyTVLauncher now runs on Android 7.1, as on Fire OS 6.
 - On Android 7, Home shows only the apps.

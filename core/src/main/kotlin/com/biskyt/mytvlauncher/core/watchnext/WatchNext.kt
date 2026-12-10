@@ -93,5 +93,13 @@ object WatchNext {
      * again (a new row id), and a hidden item must stay hidden then.
      */
     fun key(packageName: String, internalProviderId: String?, rowId: Long): String =
-        "$packageName/${internalProviderId?.takeIf { it.isNotBlank() } ?: "#$rowId"}"
+        "$packageName/${internalProviderId?.takeIf { it.isNotBlank() } ?: "$ROW_ID_MARK$rowId"}"
+
+    /**
+     * The app's own id for the item in [key] (see [key]); null when the app gave none (the key has the row id). An id
+     * of the app's that starts with "#" also gives null: the launcher then shows its own options, which is safe.
+     */
+    fun appId(key: String): String? = key.substringAfter('/', "").takeIf { it.isNotEmpty() && !it.startsWith(ROW_ID_MARK) }
+
+    private const val ROW_ID_MARK = "#"
 }

@@ -12,7 +12,9 @@ data class TvNotification(
     val text: String?,
     val postedAt: Long,
     val summary: Boolean = false,
-    val clearable: Boolean = true
+    val clearable: Boolean = true,
+    /** Its category (Android 8 and later: the notification channel), for its settings page; null if none. */
+    val channel: String? = null
 )
 
 /** Which notifications the launcher shows, and in what order. */
