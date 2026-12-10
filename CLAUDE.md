@@ -207,7 +207,7 @@ See also:
 - **Apps' own Continue watching options** (1.3.0, the owner, 2026-12-10): Menu on a card starts
   `<package>.action.ITEM_OPTIONS` (`openAppItemOptions` in Launch.kt) with the extra `key` (the row's
   `internal_provider_id`, `WatchNext.appId`). MyTVPlayer (1.58.0, its PR 228) shows its Home row's own panel in a
-  task of its own, and runs the action itself. MyPlexPlayer ports it later. Since 1.3.1 channel row cards do the same
+  task of its own, and runs the action itself. MyPlexPlayer 1.28.0 does the same. Since 1.3.1 channel row cards do the same
   (MyTVPlayer 1.59.0: its favourite channels, films and series), with the same action and `key`. The launcher's own
   "Hide this item", "Hide all items" and "Hide this channel" are then not on Menu: Settings › Home rows has them. When no activity resolves, or the row
   has no id of the app's, the launcher's own menu shows. Robolectric does not fail a start with no activity, so the
