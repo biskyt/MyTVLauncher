@@ -140,7 +140,12 @@ private fun List<ChannelItemRow>.toChannels(): List<AppChannel> = groupBy { it.c
         first.channelId,
         first.packageName,
         first.channelName,
-        rows.map { WatchNextItem(it.key, it.packageName, it.title, it.subtitle, it.pictureUri, it.shape, it.progress, 0, it.intentUri) },
+        rows.map {
+            // The saved key starts with the channel's id, because one item can be in two channels. The card has the
+            // app's own key.
+            val key = it.key.removePrefix("${it.channelId}/")
+            WatchNextItem(key, it.packageName, it.title, it.subtitle, it.pictureUri, it.shape, it.progress, 0, it.intentUri)
+        },
         first.channelBrowsable
     )
 }

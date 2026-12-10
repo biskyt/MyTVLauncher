@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.1
+- Channel row cards also open their app's own options menu, where it has one.
+
 ## 1.3.0
 - MyTVPlayer and MyPlexPlayer cards open their own app's options menu.
 - Each notification has a button for its app's notification settings.

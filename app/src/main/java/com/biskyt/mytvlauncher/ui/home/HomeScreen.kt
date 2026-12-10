@@ -2,6 +2,7 @@
 
 package com.biskyt.mytvlauncher.ui.home
 
+import android.content.Context
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -58,6 +59,7 @@ import androidx.tv.material3.Text
 import com.biskyt.mytvlauncher.R
 import com.biskyt.mytvlauncher.container
 import com.biskyt.mytvlauncher.core.rows.RowOrder
+import com.biskyt.mytvlauncher.core.watchnext.WatchNextItem
 import com.biskyt.mytvlauncher.data.AppEntry
 import com.biskyt.mytvlauncher.data.TvListings
 import com.biskyt.mytvlauncher.openAndroidSettings
@@ -156,13 +158,12 @@ fun HomeScreen(nav: Navigator) {
                                     AllowRow(focus) { ask.launch(TvListings.PERMISSION) }
                                 } else {
                                     ContinueWatchingRow(watch.orEmpty(), focus) {
-                                        // The app's own menu where it has one, else the launcher's.
-                                        if (!context.openAppItemOptions(it)) options = ItemChoice(it)
+                                        options = context.itemOptions(it)
                                     }
                                 }
                                 RowOrder.APPS -> AppsRow(appList.orEmpty(), focus, appsFocus) { nav.open(Screen.ALL_APPS) }
                                 else -> channelByKey[key]?.let { channel ->
-                                    ChannelRow(channel, focus) { options = ItemChoice(it, channel.id) }
+                                    ChannelRow(channel, focus) { options = context.itemOptions(it, channel.id) }
                                 }
                             }
                         }
@@ -402,3 +403,7 @@ private val BAR_PAD = 10.dp
 
 /** Whether the saved channel rows are read: the setting, and the rows while it is on. */
 private fun channelRowsRead(on: Boolean?, rows: List<*>?) = on == false || (on == true && rows != null)
+
+/** Opens the app's own menu for [item] where it has one (and gives null), else gives the launcher's menu to show. */
+private fun Context.itemOptions(item: WatchNextItem, channelId: Long? = null): ItemChoice? =
+    if (openAppItemOptions(item)) null else ItemChoice(item, channelId)
