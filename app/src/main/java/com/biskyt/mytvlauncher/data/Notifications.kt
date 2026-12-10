@@ -94,7 +94,8 @@ private fun StatusBarNotification.toTv(): TvNotification {
         text = extras.getCharSequence(Notification.EXTRA_TEXT)?.toString(),
         postedAt = postTime,
         summary = notification.flags and Notification.FLAG_GROUP_SUMMARY != 0,
-        clearable = isClearable
+        clearable = isClearable,
+        channel = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) notification.channelId else null
     )
 }
 

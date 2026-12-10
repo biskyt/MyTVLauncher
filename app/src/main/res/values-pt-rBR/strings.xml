@@ -140,6 +140,8 @@
     <string name="notifications_open">Abrir</string>
     <string name="notifications_dismiss">Dispensar</string>
     <string name="notifications_not_opened">Esta notificação não tem nada para abrir</string>
+    <string name="notifications_settings">Configurações de notificação</string>
+    <string name="notifications_settings_missing">Esta TV não tem configurações de notificação para este app</string>
     <string name="notifications_setting">Mostrar notificações</string>
     <string name="notifications_setting_help">Um sino na barra superior com as notificações da TV</string>
     <string name="notifications_adb">Permita o acesso às notificações quando a TV pedir. Se ela não pedir, dê a partir de um computador com este comando:</string>

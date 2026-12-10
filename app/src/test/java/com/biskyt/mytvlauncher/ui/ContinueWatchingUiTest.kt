@@ -1,5 +1,8 @@
 package com.biskyt.mytvlauncher.ui
 
+import android.content.ComponentName
+import android.content.Intent
+import android.content.IntentFilter
 import android.view.KeyEvent
 import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.assertIsFocused
@@ -9,10 +12,12 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.biskyt.mytvlauncher.ITEM_OPTIONS
 import com.biskyt.mytvlauncher.MainActivity
 import com.biskyt.mytvlauncher.container
 import com.biskyt.mytvlauncher.testutil.FakeWatchNext
 import com.biskyt.mytvlauncher.testutil.createUiComposeRule
+import com.biskyt.mytvlauncher.testutil.idleFrames
 import com.biskyt.mytvlauncher.testutil.otherThreads
 import com.biskyt.mytvlauncher.testutil.screen
 import com.biskyt.mytvlauncher.testutil.sendKey
@@ -26,6 +31,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
 
 @RunWith(AndroidJUnit4::class)
 class ContinueWatchingUiTest {
@@ -85,6 +91,25 @@ class ContinueWatchingUiTest {
         rule.onNode(hasText("Hide this item")).performClick()
         rule.waitAdvancingClock { !shown(FakeWatchNext.film.title) }
         assertTrue(shown(FakeWatchNext.episode.title))
+    }
+
+    @Test
+    fun `Menu on an item of an app with its own options opens the app's menu, not the launcher's`() {
+        val action = FakeWatchNext.film.packageName + ITEM_OPTIONS
+        shadowOf(rule.activity.packageManager).addActivityIfNotPresent(ComponentName(FakeWatchNext.film.packageName, "Options"))
+        shadowOf(rule.activity.packageManager).addIntentFilterForActivity(
+            ComponentName(FakeWatchNext.film.packageName, "Options"),
+            IntentFilter(action).apply { addCategory(Intent.CATEGORY_DEFAULT) }
+        )
+        rule.waitAdvancingClock { runCatching { rule.onNodeWithContentDescription(FakeWatchNext.film.title).assertIsFocused() }.isSuccess }
+        rule.sendKey(KeyEvent.KEYCODE_MENU, KeyEvent.ACTION_DOWN)
+        rule.sendKey(KeyEvent.KEYCODE_MENU, KeyEvent.ACTION_UP)
+        val started = shadowOf(rule.activity.application).nextStartedActivity
+        assertEquals(action, started.action)
+        assertEquals(FakeWatchNext.film.packageName, started.`package`)
+        assertEquals("film", started.getStringExtra("key"))
+        rule.idleFrames()
+        assertTrue(rule.onAllNodes(hasText("Hide this item")).fetchSemanticsNodes().isEmpty())
     }
 
     @Test

@@ -140,6 +140,8 @@
     <string name="notifications_open">Abrir</string>
     <string name="notifications_dismiss">Descartar</string>
     <string name="notifications_not_opened">Esta notificación no tiene nada que abrir</string>
+    <string name="notifications_settings">Ajustes de notificaciones</string>
+    <string name="notifications_settings_missing">Este televisor no tiene ajustes de notificaciones para esta aplicación</string>
     <string name="notifications_setting">Mostrar notificaciones</string>
     <string name="notifications_setting_help">Una campana en la barra superior con las notificaciones del televisor</string>
     <string name="notifications_adb">Permite el acceso a las notificaciones cuando el televisor lo pida. Si no lo pide, dalo desde un ordenador con este comando:</string>

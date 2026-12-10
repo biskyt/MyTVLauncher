@@ -270,7 +270,8 @@ object FakeSpeaker : SpeakerOutput {
  * the launcher opened; a dismissed one goes.
  */
 object FakeNotifications : NotificationSource {
-    val download = TvNotification("videos/1", FakeApps.videos.packageName, "Download done", "Big Buck Bunny", postedAt = 2)
+    val download =
+        TvNotification("videos/1", FakeApps.videos.packageName, "Download done", "Big Buck Bunny", postedAt = 2, channel = "downloads")
     val playing = TvNotification("music/1", FakeApps.music.packageName, "Now playing", null, postedAt = 1)
 
     private var notices = listOf(download, playing)

@@ -140,6 +140,8 @@
     <string name="notifications_open">Ouvrir</string>
     <string name="notifications_dismiss">Ignorer</string>
     <string name="notifications_not_opened">Cette notification n’a rien à ouvrir</string>
+    <string name="notifications_settings">Paramètres des notifications</string>
+    <string name="notifications_settings_missing">Ce téléviseur n’a pas de paramètres de notification pour cette application</string>
     <string name="notifications_setting">Afficher les notifications</string>
     <string name="notifications_setting_help">Une cloche dans la barre du haut avec les notifications du téléviseur</string>
     <string name="notifications_adb">Autorisez l’accès aux notifications quand le téléviseur le demande. S’il ne le demande pas, donnez-le depuis un ordinateur avec cette commande :</string>

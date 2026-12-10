@@ -17,7 +17,7 @@ object LauncherIcons {
         path(stroke = SolidColor(Color.White), strokeLineWidth = 2.2f, strokeLineCap = StrokeCap.Round, pathBuilder = block)
     }.build()
 
-    /** Android settings: MyPlexPlayer's gear. */
+    /** Settings: MyPlexPlayer's gear (the launcher's own settings in the top bar, and an app's notification settings). */
     val Settings = icon("settings") {
         val teeth = 8
         val step = 2 * PI / teeth
@@ -37,7 +37,7 @@ object LauncherIcons {
         arcTo(3f, 3f, 0f, true, true, 15f, 12f)
     }
 
-    /** The launcher's own settings: two sliders. */
+    /** Android settings: two sliders. */
     val Tune = icon("tune") {
         moveTo(4f, 7f)
         horizontalLineTo(13f)

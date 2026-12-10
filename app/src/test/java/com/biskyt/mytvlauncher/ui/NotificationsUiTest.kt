@@ -72,6 +72,21 @@ class NotificationsUiTest {
         assertTrue(shown("1 notification"))
     }
 
+    @Test
+    fun `a notification's cog opens Android's notification settings for its app and category`() {
+        runBlocking { rule.activity.container.settings.setNotificationsShown(true) }
+        rule.waitAdvancingClock { shown("2 notifications") }
+        rule.onNodeWithContentDescription("2 notifications").performClick()
+        rule.waitForText("Download done")
+        rule.onAllNodes(hasContentDescription("Notification settings"))[0].performClick()
+        val started = shadowOf(rule.activity.application).nextStartedActivity
+        assertEquals(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS, started.action)
+        assertEquals(FakeNotifications.download.packageName, started.getStringExtra(Settings.EXTRA_APP_PACKAGE))
+        assertEquals("downloads", started.getStringExtra(Settings.EXTRA_CHANNEL_ID))
+        // The panel closes, as for Open.
+        rule.waitAdvancingClock { rule.onAllNodes(hasText("Download done")).fetchSemanticsNodes().isEmpty() }
+    }
+
     /** The item with focus in the panel, which is a window of its own (the main window keeps a focused item too). */
     private fun panelFocus() = rule.focusedText().substringAfterLast(" | ")
 

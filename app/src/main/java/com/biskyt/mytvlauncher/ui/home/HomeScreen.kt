@@ -23,7 +23,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -53,10 +52,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.biskyt.mytvlauncher.R
@@ -65,6 +61,7 @@ import com.biskyt.mytvlauncher.core.rows.RowOrder
 import com.biskyt.mytvlauncher.data.AppEntry
 import com.biskyt.mytvlauncher.data.TvListings
 import com.biskyt.mytvlauncher.openAndroidSettings
+import com.biskyt.mytvlauncher.openAppItemOptions
 import com.biskyt.mytvlauncher.openGuide
 import com.biskyt.mytvlauncher.openOrSay
 import com.biskyt.mytvlauncher.ui.Navigator
@@ -74,7 +71,6 @@ import com.biskyt.mytvlauncher.ui.common.LocalReturnFocus
 import com.biskyt.mytvlauncher.ui.common.LocalScreenFocus
 import com.biskyt.mytvlauncher.ui.common.Muted
 import com.biskyt.mytvlauncher.ui.common.SectionTitle
-import com.biskyt.mytvlauncher.ui.common.TvCard
 import com.biskyt.mytvlauncher.ui.common.cardColor
 import com.biskyt.mytvlauncher.ui.theme.LocalAccent
 import com.biskyt.mytvlauncher.ui.theme.Palette
@@ -159,7 +155,10 @@ fun HomeScreen(nav: Navigator) {
                                 RowOrder.WATCH_NEXT -> if (askFirst) {
                                     AllowRow(focus) { ask.launch(TvListings.PERMISSION) }
                                 } else {
-                                    ContinueWatchingRow(watch.orEmpty(), focus) { options = ItemChoice(it) }
+                                    ContinueWatchingRow(watch.orEmpty(), focus) {
+                                        // The app's own menu where it has one, else the launcher's.
+                                        if (!context.openAppItemOptions(it)) options = ItemChoice(it)
+                                    }
                                 }
                                 RowOrder.APPS -> AppsRow(appList.orEmpty(), focus, appsFocus) { nav.open(Screen.ALL_APPS) }
                                 else -> channelByKey[key]?.let { channel ->
@@ -243,8 +242,9 @@ private fun AppsRow(apps: List<AppEntry>, firstFocus: FocusRequester?, resetFocu
 }
 
 /**
- * The top bar: "Home", then the TV guide, All apps, the launcher's settings and Android settings. The launcher's is named "Launcher
- * settings": Android's own Settings app is on Home too, and a second "Settings" there would be unclear.
+ * The top bar: "Home", then the TV guide, All apps, Android settings and the launcher's settings (the cog). The
+ * launcher's is named "Launcher settings": Android's own Settings app is on Home too, and a second "Settings" there
+ * would be unclear.
  */
 @Composable
 private fun TopBar(nav: Navigator) {
@@ -265,10 +265,11 @@ private fun TopBar(nav: Navigator) {
         NotificationBell()
         BarItem({ context.openGuide() }, LauncherIcons.Guide, stringResource(R.string.home_guide))
         BarItem({ nav.open(Screen.ALL_APPS) }, LauncherIcons.Grid, stringResource(R.string.home_all_apps))
-        BarItem({ nav.open(Screen.SETTINGS) }, LauncherIcons.Tune, stringResource(R.string.home_settings))
         BarItem({
             context.openOrSay(missing) { openAndroidSettings() }
-        }, LauncherIcons.Settings, stringResource(R.string.home_android_settings))
+        }, LauncherIcons.Tune, stringResource(R.string.home_android_settings))
+        // The cog at the end opens the launcher's own settings (the owner, 2026-12-10).
+        BarItem({ nav.open(Screen.SETTINGS) }, LauncherIcons.Settings, stringResource(R.string.home_settings))
     }
 }
 
@@ -307,23 +308,14 @@ private fun HomeLabel(name: String) {
 /** A top bar button: drawn on nothing; with focus, a pill filled with the accent colour (as MyPlexPlayer's). */
 @Composable
 private fun BarItem(onClick: () -> Unit, icon: ImageVector, label: String, count: Int? = null) {
-    TvCard(
-        onClick = onClick,
-        modifier = Modifier.semantics { contentDescription = label },
-        shape = RoundedCornerShape(50),
-        color = Color.Transparent,
-        fill = true
-    ) {
-        Row(Modifier.padding(BAR_PAD), verticalAlignment = Alignment.CenterVertically) {
-            Icon(icon, contentDescription = null, tint = cardColor(Palette.textDim), modifier = Modifier.size(24.dp))
-            count?.let {
-                Text(
-                    it.toString(),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = cardColor(LocalAccent.current.color),
-                    modifier = Modifier.padding(start = 4.dp)
-                )
-            }
+    RoundIconButton(onClick, icon, label, Color.Transparent, Palette.textDim, BAR_PAD) {
+        count?.let {
+            Text(
+                it.toString(),
+                style = MaterialTheme.typography.labelLarge,
+                color = cardColor(LocalAccent.current.color),
+                modifier = Modifier.padding(start = 4.dp)
+            )
         }
     }
 }
