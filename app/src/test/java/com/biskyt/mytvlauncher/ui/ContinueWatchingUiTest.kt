@@ -1,8 +1,5 @@
 package com.biskyt.mytvlauncher.ui
 
-import android.content.ComponentName
-import android.content.Intent
-import android.content.IntentFilter
 import android.view.KeyEvent
 import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.assertIsFocused
@@ -12,10 +9,10 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.biskyt.mytvlauncher.ITEM_OPTIONS
 import com.biskyt.mytvlauncher.MainActivity
 import com.biskyt.mytvlauncher.container
 import com.biskyt.mytvlauncher.testutil.FakeWatchNext
+import com.biskyt.mytvlauncher.testutil.addItemOptions
 import com.biskyt.mytvlauncher.testutil.createUiComposeRule
 import com.biskyt.mytvlauncher.testutil.idleFrames
 import com.biskyt.mytvlauncher.testutil.otherThreads
@@ -95,12 +92,7 @@ class ContinueWatchingUiTest {
 
     @Test
     fun `Menu on an item of an app with its own options opens the app's menu, not the launcher's`() {
-        val action = FakeWatchNext.film.packageName + ITEM_OPTIONS
-        shadowOf(rule.activity.packageManager).addActivityIfNotPresent(ComponentName(FakeWatchNext.film.packageName, "Options"))
-        shadowOf(rule.activity.packageManager).addIntentFilterForActivity(
-            ComponentName(FakeWatchNext.film.packageName, "Options"),
-            IntentFilter(action).apply { addCategory(Intent.CATEGORY_DEFAULT) }
-        )
+        val action = rule.activity.addItemOptions(FakeWatchNext.film.packageName)
         rule.waitAdvancingClock { runCatching { rule.onNodeWithContentDescription(FakeWatchNext.film.title).assertIsFocused() }.isSuccess }
         rule.sendKey(KeyEvent.KEYCODE_MENU, KeyEvent.ACTION_DOWN)
         rule.sendKey(KeyEvent.KEYCODE_MENU, KeyEvent.ACTION_UP)

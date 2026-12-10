@@ -57,9 +57,10 @@ fun Context.openWatchNext(item: WatchNextItem): Boolean {
 }
 
 /**
- * Opens the app's own options for its Continue watching [item], where the app has them (MyTVPlayer and MyPlexPlayer, the
- * owner, 2026-12-10): `<package>.action.ITEM_OPTIONS`, with the app's own id for the item (`key`) and the item's
- * intent (`intent_uri`). The app shows the same menu as on its own Home and runs the choice itself, then returns here.
+ * Opens the app's own options for its Continue watching or channel row [item], where the app has them (MyTVPlayer
+ * and MyPlexPlayer, the owner, 2026-12-10): `<package>.action.ITEM_OPTIONS`, with the app's own id for the item
+ * (`key`) and the item's intent (`intent_uri`). The app shows the same menu as on its own Home and runs the choice
+ * itself, then returns here.
  * False when the app has no such screen or the item has no id of the app's: the launcher's own options then show.
  * The app's screen has a task of its own (`taskAffinity=""`), so that closing it comes back to Home, not to the app's
  * last screen.

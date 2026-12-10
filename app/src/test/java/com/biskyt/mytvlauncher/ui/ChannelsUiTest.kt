@@ -1,16 +1,21 @@
 package com.biskyt.mytvlauncher.ui
 
+import android.view.KeyEvent
 import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.requestFocus
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.biskyt.mytvlauncher.MainActivity
 import com.biskyt.mytvlauncher.container
 import com.biskyt.mytvlauncher.testutil.FakeChannels
+import com.biskyt.mytvlauncher.testutil.addItemOptions
 import com.biskyt.mytvlauncher.testutil.createUiComposeRule
+import com.biskyt.mytvlauncher.testutil.idleFrames
 import com.biskyt.mytvlauncher.testutil.otherThreads
+import com.biskyt.mytvlauncher.testutil.sendKey
 import com.biskyt.mytvlauncher.testutil.waitAdvancingClock
 import com.biskyt.mytvlauncher.testutil.waitForText
 import kotlinx.coroutines.runBlocking
@@ -19,6 +24,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
 
 /** 0.4.0: the apps' channel rows, their switches, and the top bar's clock and network status. */
 @RunWith(AndroidJUnit4::class)
@@ -40,6 +46,32 @@ class ChannelsUiTest {
             throw AssertionError("No channel row. $state\nThreads:\n${otherThreads()}", e)
         }
         rule.waitAdvancingClock { shown(film) }
+    }
+
+    @Test
+    fun `Menu on a channel card of an app with no options screen opens the launcher's menu`() {
+        rule.waitAdvancingClock { shown(film) }
+        rule.onNodeWithContentDescription(film).requestFocus()
+        rule.sendKey(KeyEvent.KEYCODE_MENU, KeyEvent.ACTION_DOWN)
+        rule.sendKey(KeyEvent.KEYCODE_MENU, KeyEvent.ACTION_UP)
+        rule.waitForText("Hide this channel")
+    }
+
+    /** 1.3.1 (the owner, 2026-12-10): a channel card of an app with its own options screen (MyTVPlayer 1.59.0) opens it. */
+    @Test
+    fun `Menu on a channel card of an app with its own options opens the app's menu, not the launcher's`() {
+        val app = FakeChannels.films.packageName
+        val action = rule.activity.addItemOptions(app)
+        rule.waitAdvancingClock { shown(film) }
+        rule.onNodeWithContentDescription(film).requestFocus()
+        rule.sendKey(KeyEvent.KEYCODE_MENU, KeyEvent.ACTION_DOWN)
+        rule.sendKey(KeyEvent.KEYCODE_MENU, KeyEvent.ACTION_UP)
+        val started = shadowOf(rule.activity.application).nextStartedActivity
+        assertEquals(action, started?.action)
+        assertEquals(app, started.`package`)
+        assertEquals("1", started.getStringExtra("key"))
+        rule.idleFrames()
+        assertTrue(rule.onAllNodes(hasText("Hide this channel")).fetchSemanticsNodes().isEmpty())
     }
 
     @Test
