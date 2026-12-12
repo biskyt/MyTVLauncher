@@ -47,7 +47,7 @@ jobs:
 
       # Any screenshots are recorded and uploaded for review, not compared pixel-for-pixel with committed copies.
       - name: Unit, Robolectric and UI tests (records screenshots)
-        run: ./gradlew :core:test :app:recordRoborazziDebug koverXmlReport
+        run: ./gradlew :core:test :app:recordRoborazziDebug koverXmlReportCi
 
       - uses: actions/cache/save@v4
         if: github.ref == 'refs/heads/main' && steps.robolectric-cache.outputs.cache-hit != 'true'

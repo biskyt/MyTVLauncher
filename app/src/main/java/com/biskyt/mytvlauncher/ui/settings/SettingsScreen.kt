@@ -126,6 +126,8 @@ fun SettingsScreen(nav: Navigator) {
                 Muted(stringResource(R.string.settings_no_tracking))
             }
         }
+        // Last: a TV scrolls a list only to the item with focus, so its buttons bring the version above them into view.
+        item { SupportSection() }
     }
 }
 

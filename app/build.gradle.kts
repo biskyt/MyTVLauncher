@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.roborazzi)
+    alias(libs.plugins.baselineprofile)
 }
 
 android {
@@ -14,8 +15,8 @@ android {
         applicationId = "com.biskyt.mytvlauncher"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = 36
-        versionCode = 29
-        versionName = "1.4.0"
+        versionCode = 30
+        versionName = "1.4.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -85,11 +86,18 @@ android {
     }
 }
 
-// Unit tests run against debug only: a release run would only repeat them.
+// Unit tests run against debug only: a release run (or the baseline profile's benchmarkRelease and
+// nonMinifiedRelease) would only repeat them.
 androidComponents {
-    beforeVariants(selector().withBuildType("release")) {
-        it.hostTests[com.android.build.api.variant.HostTestBuilder.UNIT_TEST_TYPE]?.enable = false
+    beforeVariants(selector().all()) {
+        if (it.buildType != "debug") it.hostTests[com.android.build.api.variant.HostTestBuilder.UNIT_TEST_TYPE]?.enable = false
     }
+}
+
+// CI's coverage report (koverXmlReportCi, with core's): the debug build that the tests run. The total report would
+// also build the release variants, and the baseline profile's two.
+extensions.configure<kotlinx.kover.gradle.plugin.dsl.KoverProjectExtension> {
+    currentProject { createVariant("ci") { add("debug") } }
 }
 
 kotlin {
@@ -102,6 +110,10 @@ ksp {
 }
 
 dependencies {
+    // The baseline profile (the code compiled ahead of time), made by :baselineprofile. AndroidX ProfileInstaller
+    // installs it on devices that get the app from an APK, not from Play. It comes with Compose already, so it is not
+    // a dependency of its own here.
+    baselineProfile(project(":baselineprofile"))
     implementation(project(":core"))
 
     implementation(platform(libs.compose.bom))
@@ -122,6 +134,8 @@ dependencies {
     // Pictures that other apps give to Watch Next (posters and thumbnails), loaded at card size with a disk cache.
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
+    // QR codes for the support links in Settings (as MyTVPlayer and MyPlexPlayer): only its QR code writer is kept.
+    implementation(libs.zxing.core)
 
     testImplementation(libs.junit)
     testImplementation(libs.coroutines.test)

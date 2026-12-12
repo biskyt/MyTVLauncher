@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+- Settings has Ko-fi and GitHub Sponsors links at its foot.
+- The version at the foot of Settings is no longer cut off.
+
 ## 1.4.0
 - A search icon in the top bar, set in Settings › Search.
 - The default accent colour is now sky blue, with a new icon colour.

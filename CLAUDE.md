@@ -4,8 +4,9 @@ MyTVLauncher is a light home screen (launcher) for Android TV and Google TV, wit
 analytics. It is written in Kotlin with Compose for TV and Room.
 - minSdk 25 (1.2.0, the owner, 2026-11-27: Fire OS 6 is Android 7.1). It was 28.
 - Kotlin 2.3.21 with AGP 8.13.2 (1.1.9, as MyTVPlayer). Gradle stays 8.14.3: AGP 8.x does not work on Gradle 9.6 or later.
-- Modules: `app` (Android) and `core` (pure Kotlin: app order, Watch Next and channel rules, recent apps, the Home press
-  log, the accent palette).
+- Modules: `app` (Android), `core` (pure Kotlin: app order, Watch Next and channel rules, recent apps, the Home press
+  log, the accent palette) and `baselineprofile` (1.4.1, as MyTVPlayer's: the baseline profile and the start-up
+  benchmarks).
 - The repo is `biskyt/MyTVLauncher` on GitHub.
 - **Its look comes from MyPlexPlayer** (`biskyt/MyPlexPlayer`, the owner, 2026-11-14), which has the newest style.
   The theme, `TvCard` and the other parts of `ui/common/Components.kt`, `Focus.kt`, `Touch.kt`, `Keys.kt`,
@@ -186,6 +187,13 @@ See also:
   1.60.0; an older version opens at its start), the system with Android's global search, else the assistant. Every
   choice is offered on every TV, with no check of what the TV has, and nothing shows if nothing opens (the owner's
   choice). The default accent became sky in 1.4.0: an accent saved by a restored backup stays as it was.
+- **Baseline profile** (1.4.1, the owner, 2026-12-12): the Benchmarks workflow (`benchmark.yml`, started by hand
+  only) makes the profile on Google TV 14 (a profile needs Android 13 or later without root) and measures Home's cold
+  start on Android TV 11 and Google TV 14, without and with it. Commit its `baseline-profile` artifact to
+  `app/src/release/generated/baselineProfiles/`. Make it again after a big change to Home's start. The journey
+  (`Journeys.kt`) makes the emulator's own launcher the home app first: with MyTVLauncher as the home app, Android
+  starts it again at once when it stops, so no start-up is cold. CI's coverage report is the `ci` Kover variant (the
+  app's debug build and core), so it does not build the profile's two build types.
 - **Home rows nudge** (1.1.3, `data/HomeRowsNudge.kt`): when the TV wakes (through Speaker wake's `ACTION_SCREEN_ON`
   receiver) and when Home comes to the front, the launcher sends MyTVPlayer (1.22.0) and MyPlexPlayer (1.1.4) a direct
   broadcast, `<package>.action.REFRESH_HOME_ROWS` (with `FLAG_INCLUDE_STOPPED_PACKAGES`), 8 s later (for the network
@@ -250,6 +258,9 @@ See also:
     left by an earlier test's app, and while `SpeakerWakeTest` sent one, UI tests later in the same JVM failed now and
     then (Back did not reach AppRoot, a channel row was missing). Call the receiver's method (`SpeakerWake.woke`) and
     check the registration with `shadowOf(app).registeredReceivers`.
+  - **Wait for a value inside its own row.** Settings rows can show the same value: TV guide and Search both show
+    "◀ System ▶". A wait for the text alone passed before the Search row changed, so the next press started from the
+    old value and the test failed now and then (1.4.1, `SearchUiTest.waitForSearch`).
   - **Thread dumps on timeout:** `otherThreads()` in UiWait.kt dumps the other threads when a wait times out.
   - **Images on two threads at once abort the test JVM** (exit 134, "JniConstants … Class not found: java/nio/…"):
     Robolectric's native graphics set themselves up unsafely. `TestApp` calls `lookUpNioClasses()`

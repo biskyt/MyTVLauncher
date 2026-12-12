@@ -154,4 +154,11 @@
         <item quantity="one">%1$d notificação</item>
         <item quantity="other">%1$d notificações</item>
     </plurals>
+    <string name="settings_support_title">Apoie o MyTVLauncher</string>
+    <string name="settings_support_help">É gratuito, sem anúncios e sem rastreamento. Se ele for útil para você, você pode apoiar o desenvolvimento.</string>
+    <string name="common_qr_description">QR code de %1$s</string>
+    <string name="common_link_scan_hint">Leia com a câmera do celular para abrir a página nele.</string>
+    <string name="common_link_open_here">Abrir neste dispositivo</string>
+    <string name="common_link_no_browser">Este dispositivo não tem navegador. Abra a página em outro dispositivo.</string>
+    <string name="common_link_open_failed">Não foi possível abrir a página neste dispositivo (%1$s). Abra em outro dispositivo.</string>
 </resources>

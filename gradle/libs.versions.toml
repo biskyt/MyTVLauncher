@@ -13,6 +13,7 @@ room = "2.7.2"
 datastore = "1.1.7"
 tvprovider = "1.1.0"
 coil = "3.3.0"
+zxing = "3.5.3"
 junit = "4.13.2"
 robolectric = "4.15.1"
 androidxTest = "1.7.0"
@@ -21,6 +22,9 @@ roborazzi = "1.46.1"
 detekt = "1.23.8"
 ktlint = "14.2.0"
 kover = "0.9.11"
+# Baseline profiles and start-up benchmarks (the :baselineprofile module).
+benchmark = "1.5.0"
+uiautomator = "2.4.1"
 
 animalsniffer = "2.0.1"
 # Android API signatures for Animal Sniffer (core's check against minSdk).
@@ -49,6 +53,7 @@ datastore-preferences = { module = "androidx.datastore:datastore-preferences", v
 tvprovider = { module = "androidx.tvprovider:tvprovider", version.ref = "tvprovider" }
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }
+zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 
 junit = { module = "junit:junit", version.ref = "junit" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
@@ -57,10 +62,14 @@ androidx-test-runner = { module = "androidx.test:runner", version.ref = "android
 androidx-test-ext-junit = { module = "androidx.test.ext:junit", version.ref = "androidxTestJunit" }
 roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }
 roborazzi-compose = { module = "io.github.takahirom.roborazzi:roborazzi-compose", version.ref = "roborazzi" }
+benchmark-macro-junit4 = { module = "androidx.benchmark:benchmark-macro-junit4", version.ref = "benchmark" }
+uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "uiautomator" }
 
 [plugins]
 animalsniffer = { id = "ru.vyarus.animalsniffer", version.ref = "animalsniffer" }
 android-application = { id = "com.android.application", version.ref = "agp" }
+android-test = { id = "com.android.test", version.ref = "agp" }
+baselineprofile = { id = "androidx.baselineprofile", version.ref = "benchmark" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
