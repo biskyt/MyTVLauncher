@@ -20,4 +20,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "MyTVLauncher"
 
-include(":core", ":app")
+include(":core", ":app", ":baselineprofile")

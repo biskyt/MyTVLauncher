@@ -162,4 +162,11 @@
         <item quantity="one">%1$d notification</item>
         <item quantity="other">%1$d notifications</item>
     </plurals>
+    <string name="settings_support_title">Support MyTVLauncher</string>
+    <string name="settings_support_help">It\'s free, with no ads and no tracking. If you find it useful, you can support its development.</string>
+    <string name="common_qr_description">QR code for %1$s</string>
+    <string name="common_link_scan_hint">Scan with your phone\'s camera to open the page there.</string>
+    <string name="common_link_open_here">Open on this device</string>
+    <string name="common_link_no_browser">This device has no web browser. Open the page on another device instead.</string>
+    <string name="common_link_open_failed">The page couldn\'t be opened on this device (%1$s). Open it on another device instead.</string>
 </resources>

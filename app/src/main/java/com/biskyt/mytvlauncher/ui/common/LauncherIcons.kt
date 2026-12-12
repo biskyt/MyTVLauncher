@@ -157,6 +157,25 @@ object LauncherIcons {
         lineTo(21f, 21f)
     }
 
+    /** A cup of coffee (Ko-fi's "buy me a coffee"), as MyPlexPlayer's. */
+    val Cup = icon("cup") {
+        moveTo(4f, 9f)
+        horizontalLineTo(16f)
+        verticalLineTo(14f)
+        curveTo(16f, 17.3f, 13.3f, 20f, 10f, 20f)
+        curveTo(6.7f, 20f, 4f, 17.3f, 4f, 14f)
+        close()
+        moveTo(16f, 10.5f)
+        horizontalLineTo(17.5f)
+        curveTo(19f, 10.5f, 20.2f, 11.7f, 20.2f, 13.2f)
+        curveTo(20.2f, 14.7f, 19f, 15.9f, 17.5f, 15.9f)
+        horizontalLineTo(16f)
+        moveTo(8f, 3.5f)
+        verticalLineTo(5.5f)
+        moveTo(12f, 3.5f)
+        verticalLineTo(5.5f)
+    }
+
     /** VPN: MyPlexPlayer's shield. */
     val Shield = icon("shield") {
         moveTo(12f, 3f)

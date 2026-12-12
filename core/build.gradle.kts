@@ -26,3 +26,8 @@ animalsniffer {
     sourceSets = listOf(project.sourceSets.main.get())
 }
 tasks.test { dependsOn(tasks.named("animalsnifferMain")) }
+
+// CI's coverage report (koverXmlReportCi, with the app's): core's tests.
+extensions.configure<kotlinx.kover.gradle.plugin.dsl.KoverProjectExtension> {
+    currentProject { createVariant("ci") { add("jvm") } }
+}

@@ -29,6 +29,14 @@ class SearchUiTest {
     /** The activities the launcher started since the last call, newest last. */
     private fun started(): List<Intent> = generateSequence { shadowOf(rule.activity).nextStartedActivity }.toList()
 
+    /**
+     * Waits for the Search row to show [value]. Only that row: the TV guide row above it also shows "◀ System ▶" (its
+     * default), and a wait for the text alone passed before the Search row changed, so the next press was lost.
+     */
+    private fun waitForSearch(value: String) = rule.waitAdvancingClock {
+        rule.onAllNodes(hasText("Search") and hasText("◀ $value ▶")).fetchSemanticsNodes().isNotEmpty()
+    }
+
     private fun searchIcons() = rule.onAllNodes(hasContentDescription("Search")).fetchSemanticsNodes().size
 
     @Test
@@ -39,14 +47,14 @@ class SearchUiTest {
         rule.idleFrames()
         assertEquals(0, searchIcons())
         rule.onNodeWithContentDescription("Launcher settings").performClick()
-        rule.waitForText("◀ Off ▶")
+        waitForSearch("Off")
         // A new row, not in place of one: the rows next to it stay (a 1.4.0 draft lost five of them).
         rule.waitForText("TV guide")
         rule.waitForText("Background brightness")
         // Nothing on this test TV answers any of them: each is offered all the same.
         listOf("MyTVPlayer", "MyPlexPlayer", "System", "Off").forEach {
             rule.onNode(hasText("Search")).performClick()
-            rule.waitForText("◀ $it ▶")
+            waitForSearch(it)
         }
     }
 
