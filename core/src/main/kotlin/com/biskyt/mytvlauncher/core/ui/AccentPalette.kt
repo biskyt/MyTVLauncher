@@ -11,18 +11,21 @@ data class AccentPalette(val accent: Int, val tint: Int, val soft: Int, val onAc
     data class Preset(val id: String, val argb: Int)
 
     companion object {
-        /** Mint: MyTVLauncher is not a Plex app, so its default is not MyPlexPlayer's yellow. */
-        const val DEFAULT = 0xFF2BC4B0.toInt()
+        /**
+         * Sky (the owner, 2026-12-12; mint before 1.4.0). MyTVLauncher is not a Plex app, so its default is not
+         * MyPlexPlayer's yellow.
+         */
+        const val DEFAULT = 0xFF5AA9F2.toInt()
         private const val DARK_TEXT = 0xFF0F1114.toInt()
         private const val LIGHT_TEXT = 0xFFFFFFFF.toInt()
         private const val DARK_TEXT_LUMINANCE = 0.0056
 
         /** The colours offered in Settings, each with a stable id the app names it by (the setting stores the colour). */
         val presets: List<Preset> = listOf(
-            Preset("mint", DEFAULT),
+            Preset("sky", DEFAULT),
+            Preset("mint", 0xFF2BC4B0.toInt()),
             Preset("yellow", 0xFFE5A00D.toInt()),
             Preset("violet", 0xFFA78BFA.toInt()),
-            Preset("sky", 0xFF5AA9F2.toInt()),
             Preset("coral", 0xFFF2766B.toInt()),
             Preset("lime", 0xFFA3D44A.toInt()),
             Preset("pink", 0xFFF27BB8.toInt()),

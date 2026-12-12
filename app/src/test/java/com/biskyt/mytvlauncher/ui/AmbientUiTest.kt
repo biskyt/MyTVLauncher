@@ -61,7 +61,7 @@ class AmbientUiTest {
         rule.sendKey(KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.ACTION_DOWN)
         rule.sendKey(KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.ACTION_UP)
         rule.waitAdvancingClock { focused("Browser") }
-        // The test apps have no icons: the accent's glow (mint), no longer red.
+        // The test apps have no icons: the accent's glow (sky), no longer red.
         rule.waitAdvancingClock(stepMs = 50) { corner().let { Color.green(it) > Color.red(it) } }
     }
 

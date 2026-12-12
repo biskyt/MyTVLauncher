@@ -5,6 +5,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.biskyt.mytvlauncher.MainActivity
+import com.biskyt.mytvlauncher.R
 import com.biskyt.mytvlauncher.container
 import com.biskyt.mytvlauncher.core.ui.AccentPalette
 import com.biskyt.mytvlauncher.testutil.createUiComposeRule
@@ -21,10 +22,12 @@ class AccentUiTest {
     @get:Rule val rule = createUiComposeRule<MainActivity>()
 
     @Test
-    fun `mint is the default, and a chosen accent colour is saved`() {
+    fun `sky is the default, and a chosen accent colour is saved`() {
         val container = rule.activity.container
         waitWithoutFrames { container.accent.value != null }
         assertEquals(AccentPalette.DEFAULT, container.accent.value)
+        // The icon and the banner (res/values/colors.xml) have the same colour: XML cannot read the Kotlin value.
+        assertEquals(AccentPalette.DEFAULT, rule.activity.getColor(R.color.accent))
 
         rule.waitAdvancingClock { rule.onAllNodes(hasText("Home")).fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithContentDescription("Launcher settings").performClick()

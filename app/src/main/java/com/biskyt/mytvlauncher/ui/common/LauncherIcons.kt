@@ -68,6 +68,16 @@ object LauncherIcons {
         horizontalLineTo(14f)
     }
 
+    /** Search: a magnifying glass. */
+    val Search = icon("search") {
+        moveTo(10.5f, 4f)
+        arcTo(6.5f, 6.5f, 0f, true, true, 10.5f, 17f)
+        arcTo(6.5f, 6.5f, 0f, true, true, 10.5f, 4f)
+        close()
+        moveTo(15.2f, 15.2f)
+        lineTo(20f, 20f)
+    }
+
     /** The TV guide: a screen with a grid of programmes. */
     val Guide = icon("guide") {
         moveTo(5f, 5f)

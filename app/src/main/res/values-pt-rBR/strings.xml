@@ -136,6 +136,11 @@
     <string name="settings_backdrop_off">Desligado</string>
     <string name="settings_backdrop_value">%1$d%%</string>
     <string name="guide_system">Sistema</string>
+    <string name="home_search">Pesquisar</string>
+    <string name="settings_search">Pesquisar</string>
+    <string name="settings_search_help">A pesquisa que o ícone de pesquisa da barra superior abre</string>
+    <string name="search_system">Sistema</string>
+    <string name="search_off">Desativada</string>
     <string name="notifications_title">Notificações</string>
     <string name="notifications_open">Abrir</string>
     <string name="notifications_dismiss">Dispensar</string>

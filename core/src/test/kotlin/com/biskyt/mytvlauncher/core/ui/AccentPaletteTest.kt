@@ -5,9 +5,9 @@ import org.junit.Test
 
 class AccentPaletteTest {
     @Test
-    fun `the default is mint, with dark text on it`() {
-        assertEquals(0xFF2BC4B0.toInt(), AccentPalette.DEFAULT)
-        assertEquals("mint", AccentPalette.presets.first().id)
+    fun `the default is sky, with dark text on it`() {
+        assertEquals(0xFF5AA9F2.toInt(), AccentPalette.DEFAULT)
+        assertEquals("sky", AccentPalette.presets.first().id)
         assertEquals(0xFF0F1114.toInt(), AccentPalette.from(AccentPalette.DEFAULT).onAccent)
     }
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+- A search icon in the top bar, set in Settings › Search.
+- The default accent colour is now sky blue, with a new icon colour.
+
 ## 1.3.1
 - Channel row cards also open their app's own options menu, where it has one.
 

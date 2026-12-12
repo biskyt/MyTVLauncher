@@ -144,6 +144,11 @@
     <string name="settings_backdrop_off">Off</string>
     <string name="settings_backdrop_value">%1$d%%</string>
     <string name="guide_system">System</string>
+    <string name="home_search">Search</string>
+    <string name="settings_search">Search</string>
+    <string name="settings_search_help">The search that the top bar\'s search icon opens</string>
+    <string name="search_system">System</string>
+    <string name="search_off">Off</string>
     <string name="notifications_title">Notifications</string>
     <string name="notifications_open">Open</string>
     <string name="notifications_dismiss">Dismiss</string>

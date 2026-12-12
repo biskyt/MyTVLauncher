@@ -181,6 +181,11 @@ See also:
 - **The TV guide** (`data/GuideApp.kt`, 0.7.0): the sister apps open their guide with `<package>.action.TV_GUIDE`
   (MyTVPlayer 1.19.0, and MyPlexPlayer's release of 2026-11-15). The Guide key is handled in `MainActivity.dispatchKeyEvent`, so a test
   sends it to the activity, not to the Compose root.
+- **Search** (1.4.0, the owner, 2026-12-12, `data/SearchApp.kt`): Settings › Search (Off by default, MyTVPlayer,
+  MyPlexPlayer or System) puts a search icon in the top bar. The apps open with `<package>.action.SEARCH` (MyTVPlayer
+  1.60.0; an older version opens at its start), the system with Android's global search, else the assistant. Every
+  choice is offered on every TV, with no check of what the TV has, and nothing shows if nothing opens (the owner's
+  choice). The default accent became sky in 1.4.0: an accent saved by a restored backup stays as it was.
 - **Home rows nudge** (1.1.3, `data/HomeRowsNudge.kt`): when the TV wakes (through Speaker wake's `ACTION_SCREEN_ON`
   receiver) and when Home comes to the front, the launcher sends MyTVPlayer (1.22.0) and MyPlexPlayer (1.1.4) a direct
   broadcast, `<package>.action.REFRESH_HOME_ROWS` (with `FLAG_INCLUDE_STOPPED_PACKAGES`), 8 s later (for the network
@@ -265,7 +270,7 @@ See also:
 - **No effect on start-up time** from Watch Next or channels.
 - **Always a way out:** every app and Android settings open from MyTVLauncher, so the owner can change back to another
   launcher. Settings › Home app opens Android's choice of home app.
-- **Accent colour:** MyPlexPlayer's presets, mint by default. No large text setting.
+- **Accent colour:** MyPlexPlayer's presets, sky by default (the owner, 2026-12-12; mint before 1.4.0). No large text setting.
 - **All apps:** a grid of every app, hidden ones too, with no counts and no button to Android's app list.
 - **Remote shortcuts:** the Home key test on the Philips TV showed that a double Home press reaches the launcher and a
   held one does not. Two presses within about 500 ms open the launcher's own recent apps panel. All apps opens from a

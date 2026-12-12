@@ -40,6 +40,7 @@ data class Backup(val createdAt: Long, val settings: SavedSettings, val places: 
                 .put("speakerWake", settings.speakerWake)
                 .put("speakerWakeDelay", settings.speakerWakeDelay)
                 .put("guideApp", settings.guideApp.key)
+                .put("searchApp", settings.searchApp.key)
                 .put("notificationsShown", settings.notificationsShown)
                 .put("backdropLevel", settings.backdropLevel)
                 .put("watchNextLimit", settings.watchNextLimit)
@@ -86,6 +87,8 @@ data class Backup(val createdAt: Long, val settings: SavedSettings, val places: 
                         settings.optInt("speakerWakeDelay", WakeDelay.DEFAULT).takeIf { it in WakeDelay.CHOICES } ?: WakeDelay.DEFAULT,
                         // Since 0.7.0: an older backup restores the TV's own guide.
                         guideApp = GuideApp.fromKey(settings.optString("guideApp")),
+                        // Since 1.4.0: an older backup restores search as off.
+                        searchApp = SearchApp.fromKey(settings.optString("searchApp")),
                         // Since 0.8.0: an older backup restores notifications as off.
                         notificationsShown = settings.optBoolean("notificationsShown", false),
                         // Since 1.1.2: an older backup restores the default.
