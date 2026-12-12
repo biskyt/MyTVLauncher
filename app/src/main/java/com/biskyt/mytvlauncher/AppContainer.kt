@@ -22,6 +22,7 @@ import com.biskyt.mytvlauncher.data.InstalledApps
 import com.biskyt.mytvlauncher.data.NetworkMonitor
 import com.biskyt.mytvlauncher.data.NotificationSource
 import com.biskyt.mytvlauncher.data.RecentsSource
+import com.biskyt.mytvlauncher.data.SearchApp
 import com.biskyt.mytvlauncher.data.SettingsRepository
 import com.biskyt.mytvlauncher.data.SpeakerOutput
 import com.biskyt.mytvlauncher.data.SpeakerWake
@@ -144,6 +145,9 @@ class AppContainer(
 
     /** What the TV guide button opens (the TV's own guide until the setting is read). */
     val guideApp: StateFlow<GuideApp> = settings.guideApp.stateIn(appScope, SharingStarted.Eagerly, GuideApp.SYSTEM)
+
+    /** What the top bar's search icon opens (off, so no icon, until the setting is read). */
+    val searchApp: StateFlow<SearchApp> = settings.searchApp.stateIn(appScope, SharingStarted.Eagerly, SearchApp.OFF)
 
     /** The order of Home's rows, by key (see RowOrder): empty until the user moves one. */
     val rowOrder: StateFlow<List<String>?> = settings.rowOrder.stateIn(appScope, SharingStarted.Eagerly, null)

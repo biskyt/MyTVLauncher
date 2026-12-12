@@ -20,6 +20,7 @@ import com.biskyt.mytvlauncher.R
 import com.biskyt.mytvlauncher.container
 import com.biskyt.mytvlauncher.core.apps.InstalledApp
 import com.biskyt.mytvlauncher.core.channels.AppChannel
+import com.biskyt.mytvlauncher.core.ui.AccentPalette
 import com.biskyt.mytvlauncher.core.watchnext.CardShape
 import com.biskyt.mytvlauncher.core.watchnext.WatchNextItem
 import com.biskyt.mytvlauncher.data.iconBitmap
@@ -112,7 +113,10 @@ class StoreAssetsTest {
         val canvas = Canvas(bitmap)
         canvas.drawColor(BACKGROUND)
         canvas.drawPaint(
-            Paint().apply { shader = LinearGradient(0f, 0f, 1024f, 500f, 0x332BC4B0, 0x00000000, Shader.TileMode.CLAMP) }
+            Paint().apply {
+                shader =
+                    LinearGradient(0f, 0f, 1024f, 500f, (ACCENT and 0x00FFFFFF) or 0x33000000, 0x00000000, Shader.TileMode.CLAMP)
+            }
         )
         // The banner's symbol: four tiles in the accent colour.
         val tile = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ACCENT }
@@ -292,7 +296,7 @@ class StoreAssetsTest {
         const val NAME = "MyTVLauncher"
         const val TAGLINE = "A light home screen for your TV."
         const val TAGLINE_2 = "No ads. No tracking."
-        const val ACCENT = 0xFF2BC4B0.toInt()
+        const val ACCENT = AccentPalette.DEFAULT
         const val BOLD = 700
         const val VIDEOS = "com.example.videos"
         const val MINUTE = 60_000L

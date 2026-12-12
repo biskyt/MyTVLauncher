@@ -26,6 +26,7 @@ data class SavedSettings(
     val speakerWake: Boolean = false,
     val speakerWakeDelay: Int = WakeDelay.DEFAULT,
     val guideApp: GuideApp = GuideApp.SYSTEM,
+    val searchApp: SearchApp = SearchApp.OFF,
     val notificationsShown: Boolean = false,
     val backdropLevel: Int = BackdropLevel.DEFAULT,
     val watchNextLimit: Int = WatchNext.LIMIT
@@ -82,6 +83,13 @@ class SettingsRepository(private val context: Context) {
         context.dataStore.edit { it[GUIDE_APP] = app.key }
     }
 
+    /** What the top bar's search icon opens (Settings › Search, 1.4.0). Off (no icon) by default. */
+    val searchApp: Flow<SearchApp> = context.dataStore.data.map { SearchApp.fromKey(it[SEARCH_APP]) }.distinctUntilChanged()
+
+    suspend fun setSearchApp(app: SearchApp) {
+        context.dataStore.edit { it[SEARCH_APP] = app.key }
+    }
+
     /** Whether the top bar shows system notifications (Settings › Show notifications, 0.8.0). Off by default. */
     val notificationsShown: Flow<Boolean> = context.dataStore.data.map { it[NOTIFICATIONS_SHOWN] ?: false }.distinctUntilChanged()
 
@@ -127,6 +135,7 @@ class SettingsRepository(private val context: Context) {
         speakerWake.first(),
         speakerWakeDelay.first(),
         guideApp.first(),
+        searchApp.first(),
         notificationsShown.first(),
         backdropLevel.first(),
         watchNextLimit.first()
@@ -145,6 +154,7 @@ class SettingsRepository(private val context: Context) {
             it[SPEAKER_WAKE] = saved.speakerWake
             it[SPEAKER_WAKE_DELAY] = saved.speakerWakeDelay
             it[GUIDE_APP] = saved.guideApp.key
+            it[SEARCH_APP] = saved.searchApp.key
             it[NOTIFICATIONS_SHOWN] = saved.notificationsShown
             it[BACKDROP_LEVEL] = saved.backdropLevel
             it[WATCH_NEXT_LIMIT] = saved.watchNextLimit
@@ -166,6 +176,7 @@ class SettingsRepository(private val context: Context) {
         val SPEAKER_WAKE = booleanPreferencesKey("speaker_wake")
         val SPEAKER_WAKE_DELAY = intPreferencesKey("speaker_wake_delay")
         val GUIDE_APP = stringPreferencesKey("guide_app")
+        val SEARCH_APP = stringPreferencesKey("search_app")
         val NOTIFICATIONS_SHOWN = booleanPreferencesKey("notifications_shown")
         val BACKDROP_LEVEL = intPreferencesKey("backdrop_level")
         val WATCH_NEXT_LIMIT = intPreferencesKey("watch_next_limit")

@@ -32,6 +32,7 @@ import com.biskyt.mytvlauncher.container
 import com.biskyt.mytvlauncher.core.ui.BackdropLevel
 import com.biskyt.mytvlauncher.core.ui.cycle
 import com.biskyt.mytvlauncher.data.GuideApp
+import com.biskyt.mytvlauncher.data.SearchApp
 import com.biskyt.mytvlauncher.data.SystemNotifications
 import com.biskyt.mytvlauncher.data.hasTvRows
 import com.biskyt.mytvlauncher.openAndroidSettings
@@ -77,6 +78,19 @@ fun SettingsScreen(nav: Navigator) {
             CycleSettingRow(stringResource(R.string.settings_guide), stringResource(R.string.settings_guide_help), guideName(guide), { d ->
                 context.container.appScope.launch { context.container.settings.setGuideApp(GuideApp.entries.cycle(guide, d)) }
             })
+        }
+        item {
+            val search by context.container.searchApp.collectAsState()
+            CycleSettingRow(
+                stringResource(
+                    R.string.settings_search
+                ),
+                stringResource(R.string.settings_search_help),
+                searchName(search),
+                { d ->
+                    context.container.appScope.launch { context.container.settings.setSearchApp(SearchApp.entries.cycle(search, d)) }
+                }
+            )
         }
         item {
             val known by context.container.backdropLevel.collectAsState()
@@ -144,6 +158,11 @@ private val accentNames = mapOf(
     "pink" to R.string.accent_pink,
     "silver" to R.string.accent_silver
 )
+
+/** A search choice's name: the apps by their own names, else "Off" or "System". */
+@Composable
+private fun searchName(app: SearchApp): String = app.appName
+    ?: stringResource(if (app == SearchApp.OFF) R.string.search_off else R.string.search_system)
 
 /** A TV guide choice's name: the apps by their own names, the TV's own as "System". */
 @Composable

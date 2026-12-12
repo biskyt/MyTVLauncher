@@ -61,6 +61,7 @@ import com.biskyt.mytvlauncher.container
 import com.biskyt.mytvlauncher.core.rows.RowOrder
 import com.biskyt.mytvlauncher.core.watchnext.WatchNextItem
 import com.biskyt.mytvlauncher.data.AppEntry
+import com.biskyt.mytvlauncher.data.SearchApp
 import com.biskyt.mytvlauncher.data.TvListings
 import com.biskyt.mytvlauncher.openAndroidSettings
 import com.biskyt.mytvlauncher.openAppItemOptions
@@ -243,9 +244,9 @@ private fun AppsRow(apps: List<AppEntry>, firstFocus: FocusRequester?, resetFocu
 }
 
 /**
- * The top bar: "Home", then the TV guide, All apps, Android settings and the launcher's settings (the cog). The
- * launcher's is named "Launcher settings": Android's own Settings app is on Home too, and a second "Settings" there
- * would be unclear.
+ * The top bar: "Home", then the search (if Settings › Search chose one), the TV guide, All apps, Android settings and
+ * the launcher's settings (the cog). The launcher's is named "Launcher settings": Android's own Settings app is on
+ * Home too, and a second "Settings" there would be unclear.
  */
 @Composable
 private fun TopBar(nav: Navigator) {
@@ -264,6 +265,7 @@ private fun TopBar(nav: Navigator) {
         NetworkStatus()
         Clock()
         NotificationBell()
+        SearchItem()
         BarItem({ context.openGuide() }, LauncherIcons.Guide, stringResource(R.string.home_guide))
         BarItem({ nav.open(Screen.ALL_APPS) }, LauncherIcons.Grid, stringResource(R.string.home_all_apps))
         BarItem({
@@ -272,6 +274,14 @@ private fun TopBar(nav: Navigator) {
         // The cog at the end opens the launcher's own settings (the owner, 2026-12-10).
         BarItem({ nav.open(Screen.SETTINGS) }, LauncherIcons.Settings, stringResource(R.string.home_settings))
     }
+}
+
+/** The search icon in the top bar (1.4.0): only when Settings › Search chose one (the owner, 2026-12-12). */
+@Composable
+private fun SearchItem() {
+    val context = LocalContext.current
+    val search by context.container.searchApp.collectAsState()
+    if (search != SearchApp.OFF) BarItem({ search.open(context) }, LauncherIcons.Search, stringResource(R.string.home_search))
 }
 
 /**

@@ -38,6 +38,7 @@ class BackupRepositoryTest {
         container.settings.setSpeakerWakeDelay(5)
         container.settings.setBackdropLevel(35)
         container.settings.stepWatchNextLimit(-1)
+        container.settings.setSearchApp(SearchApp.MY_PLEX_PLAYER)
         val saved = container.backup.export()
 
         // Everything changed after the backup.
@@ -57,6 +58,7 @@ class BackupRepositoryTest {
         assertEquals(5, settings.speakerWakeDelay)
         assertEquals(35, settings.backdropLevel)
         assertEquals(25, settings.watchNextLimit)
+        assertEquals(SearchApp.MY_PLEX_PLAYER, settings.searchApp)
         assertEquals(listOf("Videos", "Music", "Settings"), shownApps())
         assertEquals(
             setOf(HiddenRow(HiddenKind.WATCH_NEXT_ITEM, "k1"), HiddenRow(HiddenKind.CHANNEL_ON, "8")),
